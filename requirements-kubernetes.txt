@@ -3,4 +3,4 @@
 # urllib3!=2.6.0,>=1.24.2). This avoids forcing older urllib3 versions just
 # to enable Kubernetes support.
 -r requirements.txt
-kubernetes~=35.0
+kubernetes~=37.0
