@@ -163,8 +163,8 @@ reports/
 *.obj
 *.log
 *.vspscc
-iis/DefenseModule/bin/
-iis/DefenseModule/obj/
+archive/legacy-iis/iis/DefenseModule/bin/
+archive/legacy-iis/iis/DefenseModule/obj/
 
 .fake
 automation/

@@ -9,6 +9,16 @@
 
 This project provides a multi-layered, microservice-based defense system against sophisticated AI-powered web scrapers and malicious bots.
 
+> **IIS security notice (CVE-2026-142748, NemesIIS):** The supported Python
+> deployment uses Docker/Kubernetes and does not run classic ASP.NET. The old
+> .NET Framework 4.7.2 IIS module and its deployment helpers have been retired
+> to `archive/legacy-iis/` and are excluded from release bundles. Do not deploy
+> that archived module. If an existing Windows/IIS server runs it or any other
+> classic ASP.NET application, install the applicable December 2026 .NET
+> Framework security update and restart the server. See the
+> [IIS deployment note](docs/iis_deployment.md) and
+> [Microsoft's guidance](https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-nemesiis-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359).
+
 ## What's New Since v0.0.18
 
 - **Admin UI sign-in rate limit counts failures only (`#2007`, `#2008`):** Successful sign-ins no longer consume the `ADMIN_UI_RATE_LIMIT` budget, so an operator moving between pages is not locked out. Failed attempts are still counted atomically per client, so brute-force protection is unchanged.
