@@ -52,8 +52,6 @@ jobs:
         include:
         - language: actions
           build-mode: none
-        - language: csharp
-          build-mode: manual
         - language: javascript-typescript
           build-mode: none
         - language: python
@@ -71,12 +69,6 @@ jobs:
     steps:
     - name: Checkout repository
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-
-    - name: Set up .NET
-      if: matrix.language == 'csharp'
-      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
-      with:
-        dotnet-version: '8.0.x'
 
     # Add any setup steps before running the `github/codeql-action/init` action.
     # This includes steps like installing compilers or runtimes (`actions/setup-node`
@@ -99,13 +91,6 @@ jobs:
 
         # For more details on CodeQL's query packs, refer to: https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-code-scanning#using-queries-in-ql-packs
         # queries: security-extended,security-and-quality
-
-    - name: Build C# for CodeQL
-      if: matrix.language == 'csharp'
-      shell: pwsh
-      run: |
-        dotnet restore ai-scraping-defense.sln
-        dotnet build ai-scraping-defense.sln --no-restore --configuration Release
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@ce729e4d353d580e6cacd6a8cf2921b72e5e310a

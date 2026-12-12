@@ -84,5 +84,5 @@ coverage~=7.13
 pre-commit~=4.7
 isort~=8.0
 pip-tools~=7.6
-filelock>=4.2.1
-virtualenv>=21.14.10
+filelock>=4.3.0
+virtualenv>=21.14.13

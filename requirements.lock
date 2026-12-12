@@ -108,7 +108,7 @@ fastapi==0.165.0
     # via -r requirements.txt
 fastavro==1.12.2
     # via cohere
-filelock==4.2.1
+filelock==4.3.0
     # via
     #   -r requirements.txt
     #   datasets
@@ -529,7 +529,7 @@ uvicorn[standard]==0.54.0
     #   mcp
 uvloop==0.23.0
     # via uvicorn
-virtualenv==21.14.10
+virtualenv==21.14.13
     # via
     #   -r requirements.txt
     #   pre-commit
